@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Android / Kotlin tooling
+.kotlin/
+.cxx/
+*.jks
+*.keystore
+*.apk
+*.aab
+*.raw
+*.img
+.externalNativeBuild/
+*.aar
+
+# Misc
+*.log
