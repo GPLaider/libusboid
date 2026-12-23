@@ -44,6 +44,10 @@ Direct mode is optional and experimental, requires Android API 28 or higher, and
 
 ## License
 
-The libusboid code in this repository is available under [MIT + NO CLAUDE 1.0](LICENSE) (`LicenseRef-MITNC-1.0`). Section 2 excludes Anthropic and the other parties it defines. This is a source-available license. Earlier releases of [Rufid](https://github.com/GPLaider/rufid) retain their original terms.
+Copyright (c) 2026 GPLaider.
+
+libusboid is free software. You can redistribute it and modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (`GPL-3.0-or-later`).
+
+libusboid is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [license text](LICENSE) for details.
 
 The Gradle wrapper scripts and JAR remain under their own [license](gradle/wrapper/LICENSE) and [notice](gradle/wrapper/NOTICE).
