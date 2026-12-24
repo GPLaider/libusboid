@@ -2,9 +2,28 @@
 
 libusboid is a Kotlin library for accessing USB Mass Storage devices from Android USB hosts over Bulk-Only Transport (BOT) and SCSI commands. It originated from [rufid](https://github.com/GPLaider/rufid). It reads and writes existing block data through explicit logical block addresses as defined by [BlockDevice](libusboid-core/src/main/kotlin/io/github/gplaider/libusboid/BlockDevice.kt). It is not a file system, does not support USB Attached SCSI (UAS), and does not format or partition media. See [docs/USB_BOT_COMPATIBILITY.md](docs/USB_BOT_COMPATIBILITY.md) for the transport and safety contract, and [CHANGELOG.md](CHANGELOG.md) for release history. Current release: 1.0.0.
 
+## Installation
+
+libusboid is published to Maven Central under `io.github.gplaider`. Make sure `mavenCentral()` is available to your project's dependency resolution, then add the dependency:
+
+```kotlin
+dependencies {
+    // Android support; includes libusboid-core transitively.
+    implementation("io.github.gplaider:libusboid-android:1.0.0")
+}
+```
+
+For pure-JVM use without the Android module:
+
+```kotlin
+dependencies {
+    implementation("io.github.gplaider:libusboid-core:1.0.0")
+}
+```
+
 ## Requirements and setup
 
-Android support uses `minSdk 21` and `compileSdk 36`. Include `:libusboid-core` and `:libusboid-android` as source in an existing compatible Gradle project. The project is not currently published to a package registry, so no artifact coordinates are provided.
+Android support uses `minSdk 21` and `compileSdk 36`. Consume the Maven Central artifacts above, or include `:libusboid-core` and `:libusboid-android` as source modules in a compatible Gradle project.
 
 Run the pure JVM tests with `./gradlew -Plibusboid.includeAndroid=false :libusboid-core:test`.
 

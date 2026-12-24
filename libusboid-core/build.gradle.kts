@@ -47,11 +47,16 @@ tasks.named<Test>("test") {
     dependsOn(syncReadRequestRing)
 }
 
+val javadocJar by tasks.registering(Jar::class) {
+    archiveClassifier.set("javadoc")
+}
+
 publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
             artifactId = "libusboid-core"
+            artifact(javadocJar)
         }
     }
 }

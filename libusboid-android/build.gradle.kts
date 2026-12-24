@@ -39,12 +39,17 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
+val javadocJar by tasks.registering(Jar::class) {
+    archiveClassifier.set("javadoc")
+}
+
 afterEvaluate {
     publishing {
         publications {
             create<MavenPublication>("release") {
                 from(components["release"])
                 artifactId = "libusboid-android"
+                artifact(javadocJar)
             }
         }
     }

@@ -8,11 +8,36 @@ pluginManagement {
     }
 }
 
+plugins {
+    id("com.gradleup.nmcp.settings") version "1.6.2"
+}
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+nmcpSettings {
+    centralPortal {
+        username.set(
+            providers.gradleProperty("mavenCentralUsername").orNull
+                ?: providers.environmentVariable("MAVEN_CENTRAL_USERNAME").orNull
+                ?: "",
+        )
+        password.set(
+            providers.gradleProperty("mavenCentralPassword").orNull
+                ?: providers.environmentVariable("MAVEN_CENTRAL_PASSWORD").orNull
+                ?: "",
+        )
+        publishingType.set(
+            providers.gradleProperty("mavenCentralPublishingType").orNull
+                ?: providers.environmentVariable("MAVEN_CENTRAL_PUBLISHING_TYPE").orNull
+                ?: "AUTOMATIC",
+        )
+        validationTimeout.set(java.time.Duration.ofMinutes(30))
     }
 }
 

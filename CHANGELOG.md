@@ -4,6 +4,8 @@
 
 First public release.
 
+- Published to Maven Central as `io.github.gplaider:libusboid-core:1.0.0` and
+  `io.github.gplaider:libusboid-android:1.0.0`.
 - Kotlin USB Mass Storage Bulk-Only Transport / SCSI block device library for
   Android USB Host and the JVM: discovery, interface claim, 10- and 16-byte
   block I/O, READ CAPACITY(10/16), and large (>2 TiB) drive addressing.
