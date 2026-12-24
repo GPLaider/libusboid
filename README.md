@@ -1,6 +1,6 @@
 # libusboid
 
-libusboid is a Kotlin library for accessing USB Mass Storage devices from Android USB hosts over Bulk-Only Transport (BOT) and SCSI commands. It originated from [rufid](https://github.com/GPLaider/rufid). It reads and writes existing block data through explicit logical block addresses as defined by [BlockDevice](libusboid-core/src/main/kotlin/io/github/gplaider/libusboid/BlockDevice.kt). It is not a file system, does not support USB Attached SCSI (UAS), and does not format or partition media. See [docs/USB_BOT_COMPATIBILITY.md](docs/USB_BOT_COMPATIBILITY.md) for the transport and safety contract.
+libusboid is a Kotlin library for accessing USB Mass Storage devices from Android USB hosts over Bulk-Only Transport (BOT) and SCSI commands. It originated from [rufid](https://github.com/GPLaider/rufid). It reads and writes existing block data through explicit logical block addresses as defined by [BlockDevice](libusboid-core/src/main/kotlin/io/github/gplaider/libusboid/BlockDevice.kt). It is not a file system, does not support USB Attached SCSI (UAS), and does not format or partition media. See [docs/USB_BOT_COMPATIBILITY.md](docs/USB_BOT_COMPATIBILITY.md) for the transport and safety contract, and [CHANGELOG.md](CHANGELOG.md) for release history. Current release: 1.0.0.
 
 ## Requirements and setup
 
