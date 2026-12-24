@@ -40,6 +40,8 @@ Plain `writeBlocks` sends SCSI WRITE commands without a readback. Default transp
 
 A checked write, `writeVerifiedBatch` on [ScsiBlockDevice](libusboid-core/src/main/kotlin/io/github/gplaider/libusboid/ScsiBlockDevice.kt), synchronizes the device cache and reads the written data back immediately for comparison. If completion becomes ambiguous, the handle is latched and no blind retry is attempted. A caller writing an image must perform an independent final verification against the original input to catch damage to earlier batches.
 
+A verified write synchronizes only after overwriting data, so a drive that rejects SYNCHRONIZE CACHE is reported too late. Call `requireCacheSyncSupported()` once on a fresh handle before the first write. It sends a full-device SYNCHRONIZE CACHE and throws `CacheSyncUnsupportedException` when the drive rejects the command, leaving the media unchanged.
+
 Direct mode is optional and experimental, requires Android API 28 or higher, and needs testing and qualification across the actual host and media combination. A successful read cannot prove that writes work.
 
 ## License
